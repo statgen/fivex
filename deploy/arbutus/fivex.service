@@ -1,0 +1,21 @@
+[Unit]
+Description=FiveX eQTL Browser - Gunicorn
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/opt/fivex
+ExecStart=/opt/fivex/.venv/bin/gunicorn \
+    --workers 2 \
+    --timeout 120 \
+    --bind 127.0.0.1:8877 \
+    --pythonpath deploy \
+    wsgi:app
+
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

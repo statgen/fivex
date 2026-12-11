@@ -3,7 +3,7 @@
     <div class="row justify-content-center align-self-center align-items-center">
       <div class="col-12">
         <img 
-          src="@/assets/Cartagene_Logos_RVB_Principal_Bicolore_Foncé.6880bd9e.png" 
+          src="@/assets/cartagene-logo.png"
           alt="Cartagene Logo" 
           class="mx-auto d-block" 
           style="width: 800px; height: auto;"
