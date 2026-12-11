@@ -423,8 +423,7 @@ export default {
               name="y-options"
               :options="[
                 { value: 'log_pvalue', html: '-log<sub>10</sub> P' },
-                { value: 'beta', text: 'Effect size (NES)' },
-                { value: 'pip', text: 'PIP (SuSiE)' }
+                { value: 'beta', text: 'Effect size (NES)' }
               ]"
               stacked
             />
@@ -456,6 +455,16 @@ export default {
         <div class="card">
           <div class="card-body">
             External links:
+            <a
+              v-b-tooltip.top
+              :href="`https://cerc-genomic-medicine.ca/pheweb/cartagene/gene/${api_data.symbol}`"
+              target="_blank"
+              class="btn btn-secondary btn-sm mr-1"
+              role="button"
+              aria-pressed="true"
+              title="Open Beta 1.1b of the CARTaGENE study"
+            >
+              CARTaGENE-PheWeb <span class="fa fa-external-link-alt" /></a>
             <a
               v-b-tooltip.top
               :href="`http://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&position=chr${ chrom }%3A${ start }-${ end }&highlight=hg38.chr${ chrom }%3A${ start }-${ end }`"
@@ -580,7 +589,7 @@ export default {
         :columns="table_base_columns"
         :ajax-u-r-l="gene_data_url"
         :height="'600px'"
-        :sort="[{column:'pip', dir:'desc'},]"
+        :sort="[{column:'p_value', dir:'asc'},]"
         :initial-header-filter="[{field: 'gene_id', value: api_data.gene_id }]"
         :tooltips="tabulator_tooltip_maker"
         tooltip-generation-mode="hover"

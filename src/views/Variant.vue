@@ -376,13 +376,6 @@ export default {
     </div>
     <div class="row justify-content-start">
       <div class="col-sm-12">
-        <router-link
-          class="btn btn-sm btn-primary m-2 rounded-pill"
-          :to="{name: 'variant', params: {display_type: display_type === 'eQTL' ? 'sqtl' : 'eqtl', variant: `${api_data.chrom}_${api_data.pos}`}}"
-        >
-          Switch to {{ display_type === 'eQTL' ? 'sQTL' : 'eQTL' }}s
-        </router-link>
-
         <b-dropdown
           text="X-Axis Group"
           class="mr-2"
@@ -416,8 +409,7 @@ export default {
               v-model="y_field"
               :options="[
                 { value: 'log_pvalue', html: '-log<sub>10</sub> P' },
-                { value: 'beta', text: 'Effect size (NES)' },
-                { value: 'pip', text: 'PIP (SuSiE)' }
+                { value: 'beta', text: 'Effect size (NES)' }
               ]"
               name="y-options"
               stacked
@@ -560,6 +552,16 @@ export default {
           <div class="card-body">
             External links:
             <template v-if="api_data.ref!==null && api_data.alt !== null">
+              <a
+                v-b-tooltip.top.html
+                :href="`https://cartagene-bravo.cerc-genomic-medicine.ca/variant.html?chrom=${ api_data.chrom }&pos=${ api_data.pos }&&ref=${ api_data.ref }&alt=${ api_data.alt }`"
+                target="_blank"
+                class="btn btn-secondary btn-sm mr-1"
+                role="button"
+                aria-pressed="true"
+                title="Variant data from Cartagene's WGS data, containing 80,364,896 variants observed in 2,173 individuals."
+              >
+                Cartagene Bravo Server <span class="fa fa-external-link-alt" /> </a>
               <a
                 v-b-tooltip.top.html
                 :href="`https://bravo.sph.umich.edu/freeze5/hg38/variant/${ api_data.chrom }-${ api_data.pos }-${ api_data.ref }-${ api_data.alt }`"
